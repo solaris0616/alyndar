@@ -44,7 +44,7 @@ export function App() {
   };
 
   return (
-    <div className="safe-bottom mx-auto flex min-h-svh w-full max-w-md flex-col px-4 pt-4">
+    <div className="safe-top safe-bottom mx-auto flex min-h-svh w-full max-w-md flex-col overflow-x-clip px-4">
       {/* Header */}
       <header className="mb-4 flex items-center justify-between px-1">
         <div className="flex items-center gap-2.5">

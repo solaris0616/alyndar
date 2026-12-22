@@ -7,6 +7,8 @@
   --font-display: "Cormorant Garamond", "Georgia", serif;
 
   --color-cream: #fcf8f6;
+  --color-edge-top: #f8e8ec;
+  --color-edge-bottom: #fae8ec;
   --color-blush-50: #fdf3f5;
   --color-blush-100: #fbe8ec;
   --color-blush-200: #f4cfd8;
@@ -31,40 +33,78 @@
 
 @layer base {
   html {
-    background-color: var(--color-cream);
+    min-height: 100%;
+    background-color: var(--color-edge-top);
     color: var(--color-cocoa-900);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
 
+  /* Fixed edge shims for iOS 26+ Safari dynamic toolbar tint sampling */
+  html::before,
+  html::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 5px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  html::before {
+    top: 0;
+    background-color: var(--color-edge-top);
+  }
+
+  html::after {
+    bottom: 0;
+    background-color: var(--color-edge-bottom);
+  }
+
   body {
     margin: 0;
     min-height: 100svh;
+    background: transparent;
+  }
+
+  /* Full-bleed fixed gradient layer (replaces background-attachment: fixed for iOS Safari) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
     background-color: var(--color-cream);
     background-image:
+      linear-gradient(to bottom, var(--color-edge-top) 0%, transparent 18%),
+      linear-gradient(to top, var(--color-edge-bottom) 0%, transparent 18%),
       radial-gradient(
-        ellipse 80% 45% at 15% -5%,
-        rgba(244, 207, 216, 0.42),
+        ellipse 80% 45% at 15% 6%,
+        rgba(244, 207, 216, 0.48),
         transparent 68%
       ),
       radial-gradient(
-        ellipse 70% 42% at 92% 6%,
-        rgba(216, 208, 230, 0.38),
+        ellipse 70% 42% at 90% 14%,
+        rgba(216, 208, 230, 0.44),
         transparent 66%
       ),
       radial-gradient(
-        ellipse 90% 50% at 50% 100%,
-        rgba(251, 232, 236, 0.5),
+        ellipse 90% 50% at 50% 94%,
+        rgba(251, 232, 236, 0.56),
         transparent 72%
       );
-    background-attachment: fixed;
-    overflow-x: clip;
+    background-repeat: no-repeat;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(1rem, calc(env(safe-area-inset-top) + 0.5rem));
 }
 
 .safe-bottom {
