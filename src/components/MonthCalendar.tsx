@@ -142,10 +142,18 @@ export function MonthCalendar({
 
   // Swipe / slide state
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const prevPaneRef = useRef<HTMLDivElement | null>(null);
+  const currentPaneRef = useRef<HTMLDivElement | null>(null);
+  const nextPaneRef = useRef<HTMLDivElement | null>(null);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [slidePercent, setSlidePercent] = useState(0);
+  const [trackHeight, setTrackHeight] = useState<{
+    value: number;
+    animate: boolean;
+  } | null>(null);
   const pendingTimerRef = useRef<number | null>(null);
+  const heightRafRef = useRef<number | null>(null);
   const suppressedClickRef = useRef(false);
 
   const gestureRef = useRef<{
@@ -169,6 +177,9 @@ export function MonthCalendar({
       if (pendingTimerRef.current !== null) {
         window.clearTimeout(pendingTimerRef.current);
       }
+      if (heightRafRef.current !== null) {
+        window.cancelAnimationFrame(heightRafRef.current);
+      }
     };
   }, []);
 
@@ -178,6 +189,27 @@ export function MonthCalendar({
       if (direction === -1 && !canPrev) return;
       if (direction === 1 && !canNext) return;
 
+      const fromHeight = currentPaneRef.current?.offsetHeight ?? null;
+      const toHeight =
+        (direction === 1 ? nextPaneRef : prevPaneRef).current?.offsetHeight ?? null;
+      const shouldAnimateHeight =
+        fromHeight !== null && toHeight !== null && fromHeight !== toHeight;
+
+      if (heightRafRef.current !== null) {
+        window.cancelAnimationFrame(heightRafRef.current);
+        heightRafRef.current = null;
+      }
+
+      if (shouldAnimateHeight) {
+        setTrackHeight({ value: fromHeight, animate: false });
+        heightRafRef.current = window.requestAnimationFrame(() => {
+          setTrackHeight({ value: toHeight, animate: true });
+          heightRafRef.current = null;
+        });
+      } else {
+        setTrackHeight(null);
+      }
+
       setIsAnimating(true);
       setDragOffsetPx(0);
       setSlidePercent(direction === 1 ? -100 : 100);
@@ -186,6 +218,7 @@ export function MonthCalendar({
         onChangeMonth(shiftYearMonth(viewMonth, direction));
         setIsAnimating(false);
         setSlidePercent(0);
+        setTrackHeight(null);
         pendingTimerRef.current = null;
       }, TRANSITION_MS);
     },
@@ -289,7 +322,7 @@ export function MonthCalendar({
     }
   };
 
-  const trackTransform = `translate3d(calc(-100% + ${slidePercent}% + ${dragOffsetPx}px), 0, 0)`;
+  const trackTransform = `translate3d(calc(${slidePercent}% + ${dragOffsetPx}px), 0, 0)`;
 
   return (
     <section
@@ -375,11 +408,21 @@ export function MonthCalendar({
         onPointerMove={handlePointerMove}
         onPointerUp={finishGesture}
         onPointerCancel={finishGesture}
-        className="relative select-none overflow-hidden px-2"
-        style={{ touchAction: 'pan-y' }}
+        className="relative select-none overflow-hidden"
+        style={{
+          touchAction: 'pan-y',
+          ...(trackHeight !== null
+            ? {
+                height: `${trackHeight.value}px`,
+                transition: trackHeight.animate
+                  ? `height ${TRANSITION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
+                  : 'none',
+              }
+            : {}),
+        }}
       >
         <div
-          className="flex will-change-transform"
+          className="relative will-change-transform"
           style={{
             transform: trackTransform,
             transition: isAnimating
@@ -388,7 +431,11 @@ export function MonthCalendar({
           }}
         >
           {/* Previous month pane */}
-          <div className="w-full shrink-0" aria-hidden="true">
+          <div
+            ref={prevPaneRef}
+            className="absolute left-0 top-0 w-full -translate-x-full px-2"
+            aria-hidden="true"
+          >
             {canPrev ? (
               <MonthGrid
                 cells={prevCells}
@@ -398,8 +445,8 @@ export function MonthCalendar({
             ) : null}
           </div>
 
-          {/* Current month pane */}
-          <div className="w-full shrink-0">
+          {/* Current month pane (determines viewport height) */}
+          <div ref={currentPaneRef} className="w-full px-2">
             <MonthGrid
               cells={currentCells}
               selectedDateKey={selectedDateKey}
@@ -408,7 +455,11 @@ export function MonthCalendar({
           </div>
 
           {/* Next month pane */}
-          <div className="w-full shrink-0" aria-hidden="true">
+          <div
+            ref={nextPaneRef}
+            className="absolute left-0 top-0 w-full translate-x-full px-2"
+            aria-hidden="true"
+          >
             {canNext ? (
               <MonthGrid
                 cells={nextCells}
