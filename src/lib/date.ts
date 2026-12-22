@@ -119,9 +119,5 @@ export function addDaysToDateKey(dateKey: string, deltaDays: number): string | n
   const parts = parseDateKey(dateKey);
   if (!parts) return null;
   const date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + deltaDays));
-  return formatDateKey(
-    date.getUTCFullYear(),
-    date.getUTCMonth() + 1,
-    date.getUTCDate(),
-  );
+  return formatDateKey(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
 }

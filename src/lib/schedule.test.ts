@@ -24,8 +24,14 @@ describe('date utilities', () => {
   it('clamps year-month navigation strictly to 2000-01 through 2100-12', () => {
     expect(clampYearMonth({ year: 1999, month: 12 })).toEqual({ year: 2000, month: 1 });
     expect(clampYearMonth({ year: 2101, month: 1 })).toEqual({ year: 2100, month: 12 });
-    expect(shiftYearMonth({ year: 2000, month: 1 }, -1)).toEqual({ year: 2000, month: 1 });
-    expect(shiftYearMonth({ year: 2100, month: 12 }, 1)).toEqual({ year: 2100, month: 12 });
+    expect(shiftYearMonth({ year: 2000, month: 1 }, -1)).toEqual({
+      year: 2000,
+      month: 1,
+    });
+    expect(shiftYearMonth({ year: 2100, month: 12 }, 1)).toEqual({
+      year: 2100,
+      month: 12,
+    });
     expect(canGoPrevMonth({ year: 2000, month: 1 })).toBe(false);
     expect(canGoNextMonth({ year: 2100, month: 12 })).toBe(false);
   });
@@ -132,7 +138,11 @@ describe('pill schedule calculation', () => {
   });
 
   it('builds month calendar and summary accurately including year boundaries', () => {
-    const cells = buildMonthCalendar({ year: 2026, month: 12 }, defaultSettings, '2026-12-22');
+    const cells = buildMonthCalendar(
+      { year: 2026, month: 12 },
+      defaultSettings,
+      '2026-12-22',
+    );
     expect(cells.length % 7).toBe(0);
     expect(cells.find((c) => c.dateKey === '2026-12-22')?.isToday).toBe(true);
 

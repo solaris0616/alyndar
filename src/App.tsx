@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
 import { Settings } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { MonthCalendar } from './components/MonthCalendar';
 import { PillStatusCard } from './components/PillStatusCard';
 import { SettingsModal } from './components/SettingsModal';
@@ -10,11 +10,7 @@ import {
   getTodayDateKey,
   parseDateKey,
 } from './lib/date';
-import {
-  loadSettings,
-  resetStoredSettings,
-  saveSettings,
-} from './lib/storage';
+import { loadSettings, resetStoredSettings, saveSettings } from './lib/storage';
 import type { PillSettings, YearMonth } from './types/pill';
 
 export function App() {
@@ -60,13 +56,7 @@ export function App() {
               fill="none"
               aria-hidden="true"
             >
-              <circle
-                cx="10"
-                cy="12"
-                r="5.5"
-                fill="#e99cb0"
-                fillOpacity="0.9"
-              />
+              <circle cx="10" cy="12" r="5.5" fill="#e99cb0" fillOpacity="0.9" />
               <circle
                 cx="15.5"
                 cy="12"

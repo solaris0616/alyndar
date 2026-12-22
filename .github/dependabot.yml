@@ -5,18 +5,30 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: '09:00'
+      time: "09:00"
       timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
     groups:
       dependencies:
         patterns:
-          - '*'
+          - "*"
         exclude-patterns:
-          - '@types/*'
+          - "@types/*"
+        update-types:
+          - minor
+          - patch
       dev-types:
         patterns:
-          - '@types/*'
+          - "@types/*"
+        update-types:
+          - minor
+          - patch
     labels:
       - dependencies
 
@@ -25,13 +37,15 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: '09:00'
+      time: "09:00"
       timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       github-actions:
         patterns:
-          - '*'
+          - "*"
     labels:
       - dependencies
       - ci

@@ -1,9 +1,5 @@
 import { CalendarHeart, Sparkles } from 'lucide-react';
-import {
-  diffDateKeys,
-  formatJapaneseDate,
-  formatShortJapaneseDate,
-} from '../lib/date';
+import { diffDateKeys, formatJapaneseDate, formatShortJapaneseDate } from '../lib/date';
 import { getNextTurnStartDate, getPillInfoForDate } from '../lib/schedule';
 import type { PillSettings } from '../types/pill';
 
@@ -36,9 +32,7 @@ export function PillStatusCard({
                 </span>
               )}
             </div>
-            <p className="text-base font-bold text-cocoa-900">
-              服用開始前です
-            </p>
+            <p className="text-base font-bold text-cocoa-900">服用開始前です</p>
             <p className="mt-1 text-xs text-cocoa-500 tabular-nums">
               開始日：{formatJapaneseDate(settings.startDate)}
               {daysUntilStart !== null && daysUntilStart > 0
@@ -159,9 +153,7 @@ export function PillStatusCard({
           {isActive ? '実薬' : '偽薬'} {pill.phaseDay} / {pill.phaseTotal}日目
         </span>
         {nextTurnDate && (
-          <span>
-            次ターン開始：{formatShortJapaneseDate(nextTurnDate)}
-          </span>
+          <span>次ターン開始：{formatShortJapaneseDate(nextTurnDate)}</span>
         )}
       </div>
     </section>

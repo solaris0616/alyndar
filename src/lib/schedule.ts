@@ -1,7 +1,7 @@
 import {
+  type CalendarCell,
   MAX_TOTAL_PILLS,
   MIN_TOTAL_PILLS,
-  type CalendarCell,
   type PillDayInfo,
   type PillSettings,
   type YearMonth,
@@ -16,7 +16,10 @@ import {
   shiftYearMonth,
 } from './date';
 
-export function clampPillCounts(totalPills: number, placeboCount: number): {
+export function clampPillCounts(
+  totalPills: number,
+  placeboCount: number,
+): {
   totalPills: number;
   placeboCount: number;
 } {
@@ -99,10 +102,7 @@ export function buildMonthCalendar(
 
     if (i < firstDow) {
       // Leading days from previous month (handle clamping at 2000-01)
-      const rawDate = addDaysToDateKey(
-        formatDateKey(ym.year, ym.month, 1),
-        i - firstDow,
-      );
+      const rawDate = addDaysToDateKey(formatDateKey(ym.year, ym.month, 1), i - firstDow);
       if (rawDate) {
         const [y, m, d] = rawDate.split('-').map(Number);
         year = y;

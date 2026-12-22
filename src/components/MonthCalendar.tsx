@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   canGoNextMonth,
   canGoPrevMonth,
@@ -67,9 +67,7 @@ function MonthGrid({ cells, selectedDateKey, onSelectDate }: MonthGridProps) {
             aria-label={[
               `${cell.year}年${cell.month}月${cell.day}日`,
               cell.isToday ? '今日' : '',
-              pill
-                ? `第${pill.turn}ターン ${isActive ? '実薬' : '偽薬'}`
-                : '服用前',
+              pill ? `第${pill.turn}ターン ${isActive ? '実薬' : '偽薬'}` : '服用前',
             ]
               .filter(Boolean)
               .join(' ')}
@@ -297,7 +295,6 @@ export function MonthCalendar({
     <section
       className="card-surface overflow-hidden rounded-[2rem] pb-4 pt-3.5"
       aria-label="服用カレンダー"
-      tabIndex={0}
       onKeyDown={handleKeyDown}
     >
       {/* Header row */}

@@ -28,11 +28,14 @@ pnpm dev
 ## コマンド
 
 ```bash
-pnpm dev        # 開発サーバー起動
-pnpm test       # ユニットテスト実行（Vitest）
-pnpm typecheck  # 型チェック
-pnpm build      # 本番ビルド（dist/）
-pnpm preview    # 本番ビルドのプレビュー
+pnpm dev           # 開発サーバー起動
+pnpm check         # Lint + フォーマットチェック（Biome）
+pnpm lint          # Lint のみ実行
+pnpm format        # コード自動フォーマット
+pnpm typecheck     # 型チェック
+pnpm test          # ユニットテスト実行（Vitest）
+pnpm build         # 本番ビルド（dist/）
+pnpm preview       # 本番ビルドのプレビュー
 ```
 
 ## デプロイ

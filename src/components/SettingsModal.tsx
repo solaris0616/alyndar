@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { Calendar, Check, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import {
   DEFAULT_PLACEBO_COUNT,
   DEFAULT_TOTAL_PILLS,
@@ -86,10 +86,7 @@ export function SettingsModal({
   };
 
   const updatePlaceboCount = (rawValue: number) => {
-    const nextPlacebo = Math.min(
-      settings.totalPills,
-      Math.max(0, Math.round(rawValue)),
-    );
+    const nextPlacebo = Math.min(settings.totalPills, Math.max(0, Math.round(rawValue)));
     commitChange({
       ...settings,
       placeboCount: nextPlacebo,
@@ -157,9 +154,7 @@ export function SettingsModal({
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-cocoa-500">
-              変更はこの端末に自動保存されます
-            </p>
+            <p className="text-[11px] text-cocoa-500">変更はこの端末に自動保存されます</p>
           </div>
           <button
             type="button"
@@ -322,9 +317,7 @@ export function SettingsModal({
               <span className="text-cocoa-300">＋</span>
               <span>
                 偽薬{' '}
-                <strong className="text-lavender-600">
-                  {settings.placeboCount}錠
-                </strong>
+                <strong className="text-lavender-600">{settings.placeboCount}錠</strong>
               </span>
               <span className="text-cocoa-300">＝</span>
               <span>

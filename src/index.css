@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-sans:
+    "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+    sans-serif;
   --font-display: "Cormorant Garamond", "Georgia", serif;
 
   --color-cream: #fcf8f6;
@@ -41,9 +43,21 @@
     min-height: 100svh;
     background-color: var(--color-cream);
     background-image:
-      radial-gradient(ellipse 80% 45% at 15% -5%, rgba(244, 207, 216, 0.42), transparent 68%),
-      radial-gradient(ellipse 70% 42% at 92% 6%, rgba(216, 208, 230, 0.38), transparent 66%),
-      radial-gradient(ellipse 90% 50% at 50% 100%, rgba(251, 232, 236, 0.5), transparent 72%);
+      radial-gradient(
+        ellipse 80% 45% at 15% -5%,
+        rgba(244, 207, 216, 0.42),
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 70% 42% at 92% 6%,
+        rgba(216, 208, 230, 0.38),
+        transparent 66%
+      ),
+      radial-gradient(
+        ellipse 90% 50% at 50% 100%,
+        rgba(251, 232, 236, 0.5),
+        transparent 72%
+      );
     background-attachment: fixed;
     overflow-x: clip;
   }

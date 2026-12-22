@@ -29,9 +29,7 @@ export function loadSettings(): PillSettings {
 
     const record = parsed as Partial<Record<keyof PillSettings, unknown>>;
     const rawTotal =
-      typeof record.totalPills === 'number'
-        ? record.totalPills
-        : DEFAULT_TOTAL_PILLS;
+      typeof record.totalPills === 'number' ? record.totalPills : DEFAULT_TOTAL_PILLS;
     const rawPlacebo =
       typeof record.placeboCount === 'number'
         ? record.placeboCount
