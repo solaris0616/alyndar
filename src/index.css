@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+
+  --color-cream: #fcf8f6;
+  --color-blush-50: #fdf3f5;
+  --color-blush-100: #fbe8ec;
+  --color-blush-200: #f4cfd8;
+  --color-blush-300: #eaa8b8;
+  --color-blush-400: #df8299;
+  --color-blush-500: #d66883;
+  --color-blush-600: #b84d67;
+
+  --color-lavender-50: #f6f4fa;
+  --color-lavender-100: #eeeaf5;
+  --color-lavender-200: #d8d0e6;
+  --color-lavender-400: #998cb8;
+  --color-lavender-500: #7f72a1;
+  --color-lavender-600: #635782;
+
+  --color-cocoa-900: #3d3133;
+  --color-cocoa-700: #5c4b4e;
+  --color-cocoa-500: #877578;
+  --color-cocoa-300: #c4b5b7;
+  --color-line: #f0e3e0;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-cocoa-900);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 15% -5%, rgba(244, 207, 216, 0.42), transparent 68%),
+      radial-gradient(ellipse 70% 42% at 92% 6%, rgba(216, 208, 230, 0.38), transparent 66%),
+      radial-gradient(ellipse 90% 50% at 50% 100%, rgba(251, 232, 236, 0.5), transparent 72%);
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-bottom {
+  padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+}
+
+.sheet-safe-bottom {
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+}
+
+.card-surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 10px 30px -18px rgba(130, 74, 89, 0.2),
+    0 2px 8px -4px rgba(130, 74, 89, 0.08);
+}
+
+@keyframes sheet-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-slide-up {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-backdrop {
+  animation: sheet-fade-in 180ms ease-out;
+}
+
+.animate-sheet-panel {
+  animation: sheet-slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Remove default spinner arrows for cleaner numeric steppers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
