@@ -9,6 +9,9 @@
   --color-cream: #fcf8f6;
   --color-edge-top: #f8e8ec;
   --color-edge-bottom: #fae8ec;
+  /* Exact composites of bg-[#3d3133]/30 over edge-top / edge-bottom for Safari chrome sampling */
+  --color-edge-top-dimmed: #c0b1b5;
+  --color-edge-bottom-dimmed: #c1b1b5;
   --color-blush-50: #fdf3f5;
   --color-blush-100: #fbe8ec;
   --color-blush-200: #f4cfd8;
@@ -61,6 +64,31 @@
   html::after {
     bottom: 0;
     background-color: var(--color-edge-bottom);
+  }
+
+  /* Keep iOS Safari top/bottom sampled chrome matched to the active sheet & backdrop */
+  html[data-sheet-open="true"] {
+    background-color: var(--color-edge-top-dimmed);
+  }
+
+  html[data-sheet-open="true"]::before,
+  html[data-sheet-open="true"]::after {
+    z-index: 60;
+    animation: sheet-fade-in 180ms ease-out;
+  }
+
+  html[data-sheet-open="true"]::before {
+    background-color: var(--color-edge-top-dimmed);
+  }
+
+  html[data-sheet-open="true"]::after {
+    background-color: var(--color-edge-bottom-dimmed);
+  }
+
+  @media (max-width: 639px) {
+    html[data-sheet-open="true"]::after {
+      background-color: #ffffff;
+    }
   }
 
   body {

@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useBottomSheet } from '../hooks/useBottomSheet';
 import { MAX_YEAR, MIN_YEAR, type YearMonth } from '../types/pill';
 
 interface YearMonthPickerProps {
@@ -32,21 +34,7 @@ export function YearMonthPicker({
     }
   }, [isOpen, value.year]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+  useBottomSheet(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -60,7 +48,7 @@ export function YearMonthPicker({
     onClose();
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
       role="dialog"
@@ -74,7 +62,7 @@ export function YearMonthPicker({
         className="animate-sheet-backdrop fixed inset-0 bg-[#3d3133]/30 backdrop-blur-[2px]"
       />
 
-      <div className="animate-sheet-panel sheet-safe-bottom relative z-10 w-full max-w-md rounded-t-[2rem] border border-line bg-white/95 px-5 pt-3 shadow-2xl sm:rounded-[2rem] sm:pb-6">
+      <div className="animate-sheet-panel sheet-safe-bottom relative z-10 w-full rounded-t-[2rem] border-t border-line bg-white px-5 pt-3 shadow-2xl after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-16 after:bg-white sm:max-w-md sm:rounded-[2rem] sm:border sm:pb-6 sm:after:hidden">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line sm:hidden" />
 
         <div className="mb-4 flex items-center justify-between">
@@ -181,6 +169,7 @@ export function YearMonthPicker({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
